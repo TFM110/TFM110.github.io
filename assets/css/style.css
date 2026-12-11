@@ -546,19 +546,6 @@ section {
 	height: 100%;
 }
 
-.work .zoom-without-container {
-	transition: transform 0.2s;
-	margin: 0 auto;
-}
-
-.work .transform1:hover {
-	transform: scale(2.5);
-}
-
-.work .transform2:hover {
-	transform: scale(1.5);
-}
-
 /*--------------------------------------------------------------
 # Contact
 --------------------------------------------------------------*/
