@@ -1,160 +1,103 @@
-/**
-* Live Date and Time
-*/
-function displayDateTime() {
-  const now = new Date();
-  const week = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-  const month = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-  const datetime = document.getElementById("datetime");
+(function () {
+	"use strict";
 
-  if (!datetime) return;
+	// Live date and time, age and copyright
+	const datetime = document.getElementById("datetime");
+	const dob = document.getElementById("dob");
+	const copyrightYear = document.getElementById("copyright-year");
+	const dateFormat = new Intl.DateTimeFormat("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
+	const timeFormat = new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit", second: "2-digit", timeZoneName: "short" });
+	let previousDate = "";
 
-  const dayDisplay = week[now.getDay()];
-  const monthDisplay = month[now.getMonth()];
-  const day = now.getDate();
-  const year = now.getFullYear();
-  const time = now.toLocaleTimeString();
-  const zone = now.toLocaleTimeString("en-US", { timeZoneName: "short" }).split(" ").pop();
+	function updateDateTime() {
+		const now = new Date();
+		const date = dateFormat.format(now);
+		if (datetime) datetime.replaceChildren(date, document.createElement("br"), timeFormat.format(now));
+		if (date === previousDate) return;
+		previousDate = date;
+		if (copyrightYear) copyrightYear.textContent = now.getFullYear();
+		if (dob) {
+			const birthDate = new Date(2003, 1, 28);
+			let age = now.getFullYear() - birthDate.getFullYear();
+			if (now.getMonth() < birthDate.getMonth() || (now.getMonth() === birthDate.getMonth() && now.getDate() < birthDate.getDate())) age--;
+			if (now.getMonth() === 1 && now.getDate() === 28) dob.replaceChildren("Happy Birthday Tauseef!", document.createElement("br"), `You are now ${age} years old!`);
+			else dob.textContent = age;
+		}
+	}
+	updateDateTime();
+	if (datetime || dob || copyrightYear) setInterval(updateDateTime, 1000);
 
-  datetime.innerHTML = `${dayDisplay}, ${monthDisplay} ${day}, ${year}<br>${time} ${zone}`;
-}
+	// Contact form
+	const contactForm = document.getElementById("contact-form");
+	const url = "https://script.google.com/macros/s/AKfycbyAQDr_PwlWDI_6sGqiTNkdc0T4BX8AWeLmCOtf3Iv-f9WlYh4m2XodInEuF42yutvcBQ/exec";
+	if (contactForm) {
+		const loading = contactForm.querySelector(".loading");
+		const error = contactForm.querySelector(".error-message");
+		const sent = contactForm.querySelector(".sent-message");
+		const submit = contactForm.querySelector('[type="submit"]');
+		let submitting = false;
+		let successTimer;
+		const showStatus = status => {
+			[[loading, "loading"], [error, "error"], [sent, "sent"]].forEach(([element, name]) => {
+				if (element) element.style.display = status === name ? "block" : "none";
+			});
+		};
+		contactForm.addEventListener("submit", async event => {
+			event.preventDefault();
+			if (submitting) return;
+			clearTimeout(successTimer);
+			const captcha = contactForm.querySelector('[name="g-recaptcha-response"]') || document.getElementById("g-recaptcha-response");
+			const token = captcha ? captcha.value : "";
+			if (!token) { showStatus("error"); return; }
+			const data = Object.fromEntries(new FormData(contactForm));
+			data.gCaptchaResponse = token;
+			submitting = true;
+			if (submit) submit.disabled = true;
+			contactForm.setAttribute("aria-busy", "true");
+			showStatus("loading");
+			try {
+				const response = await fetch(url, {
+					method: "POST",
+					headers: { "Content-Type": "text/plain;charset=utf-8" },
+					body: JSON.stringify(data)
+				});
+				if (!response.ok) throw new Error(`Form request failed: ${response.status}`);
+				const result = await response.json();
+				if (result && (result.success === false || result.status === "error" || result.result === "error")) throw new Error("Backend reported failure");
+				contactForm.reset();
+				showStatus("sent");
+				successTimer = setTimeout(() => showStatus(null), 5000);
+			} catch (err) {
+				console.error("Contact form error:", err);
+				showStatus("error");
+			} finally {
+				if (typeof grecaptcha !== "undefined" && typeof grecaptcha.reset === "function") {
+					try { grecaptcha.reset(); } catch (err) { console.warn("reCAPTCHA reset failed", err); }
+				}
+				submitting = false;
+				if (submit) submit.disabled = false;
+				contactForm.removeAttribute("aria-busy");
+			}
+		});
+	}
 
-displayDateTime();
-setInterval(displayDateTime, 1000);
-
-/**
-* Age and Birthday
-*/
-function displayAge() {
-  const dobElement = document.getElementById("dob");
-  if (!dobElement) return;
-
-  const today = new Date();
-  const birthDate = new Date(2003, 1, 28);
-  let age = today.getFullYear() - birthDate.getFullYear();
-
-  const birthdayPassed =
-  today.getMonth() > birthDate.getMonth() ||
-  (today.getMonth() === birthDate.getMonth() && today.getDate() >= birthDate.getDate());
-
-  if (!birthdayPassed) age--;
-
-  if (today.getMonth() === 1 && today.getDate() === 28) {
-    dobElement.innerHTML = `Happy Birthday Tauseef!<br>You are now ${age} years old!`;
-    } else {
-      dobElement.textContent = age;
-    }
-}
-
-displayAge();
-
-/**
-* Contact Form
-*/
-const url = "https://script.google.com/macros/s/AKfycbyAQDr_PwlWDI_6sGqiTNkdc0T4BX8AWeLmCOtf3Iv-f9WlYh4m2XodInEuF42yutvcBQ/exec";
-const contactForm = document.getElementById("contact-form");
-const loadingMessage = document.querySelector(".loading");
-const errorMessage = document.querySelector(".error-message");
-const sentMessage = document.querySelector(".sent-message");
-
-if (contactForm) {
-  contactForm.addEventListener("submit", function(event) {
-    event.preventDefault();
-
-    const recaptcha = document.getElementById("g-recaptcha-response");
-    const recaptchaResponse = recaptcha ? recaptcha.value : "";
-
-    if (!recaptchaResponse) {
-      if (errorMessage) errorMessage.style.display = "block";
-      if (loadingMessage) loadingMessage.style.display = "none";
-      if (sentMessage) sentMessage.style.display = "none";
-      return;
-    }
-
-    if (loadingMessage) loadingMessage.style.display = "block";
-    if (errorMessage) errorMessage.style.display = "none";
-    if (sentMessage) sentMessage.style.display = "none";
-
-    const formData = new FormData(this);
-    const data = Object.fromEntries(formData);
-    data.gCaptchaResponse = recaptchaResponse;
-
-    fetch(url, {
-      method: "POST",
-      headers: {
-        "Content-Type": "text/plain;charset=utf-8"
-      },
-      body: JSON.stringify(data)
-    })
-    .then(response => {
-      if (!response.ok) throw new Error(`Form request failed with status ${response.status}`);
-      return response.json();
-    })
-    .then(data => {
-      console.log("Successful", data);
-      contactForm.reset();
-
-      if (typeof grecaptcha !== "undefined") grecaptcha.reset();
-
-      if (loadingMessage) loadingMessage.style.display = "none";
-      if (errorMessage) errorMessage.style.display = "none";
-      if (sentMessage) sentMessage.style.display = "block";
-
-      setTimeout(() => {
-        if (sentMessage) sentMessage.style.display = "none";
-      }, 5000);
-    })
-    .catch(error => {
-      console.error("Contact form error:", error);
-
-      if (loadingMessage) loadingMessage.style.display = "none";
-      if (errorMessage) errorMessage.style.display = "block";
-      if (sentMessage) sentMessage.style.display = "none";
-    });
-  });
-}
-
-/**
-* Last Updated
-*/
-async function fetchLastUpdated() {
-  const updatedDate = document.getElementById("updated-date");
-  if (!updatedDate) return;
-
-  const apiUrl = "https://api.github.com/repos/TFM110/TFM110.github.io/commits?per_page=1";
-
-  try {
-    const response = await fetch(apiUrl);
-    if (!response.ok) throw new Error(`GitHub API returned ${response.status}`);
-
-    const commits = await response.json();
-
-    if (commits.length > 0) {
-      const lastCommitDate = new Date(commits[0].commit.committer.date);
-
-      updatedDate.textContent = lastCommitDate.toLocaleString(undefined, {
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-        hour: "numeric",
-        minute: "2-digit"
-      });
-    } else {
-      updatedDate.textContent = "No commits found.";
-    }
-  } catch (error) {
-    console.error("Error fetching last updated date:", error);
-    updatedDate.textContent = "Unable to retrieve update date.";
-  }
-}
-
-fetchLastUpdated();
-
-/**
- * Copyright Year
- */
-const copyrightYear = document.getElementById("copyright-year");
-
-if (copyrightYear) {
-	copyrightYear.textContent = new Date().getFullYear();
-}
+	// Last updated (latest repository commit)
+	async function fetchLastUpdated() {
+		const updatedDate = document.getElementById("updated-date");
+		if (!updatedDate) return;
+		try {
+			const response = await fetch("https://api.github.com/repos/TFM110/TFM110.github.io/commits?per_page=1");
+			if (!response.ok) throw new Error(`GitHub API returned ${response.status}`);
+			const commits = await response.json();
+			if (!Array.isArray(commits)) throw new Error("Unexpected GitHub response");
+			if (!commits.length) { updatedDate.textContent = "No commits found."; return; }
+			const date = new Date(commits[0].commit.committer.date);
+			if (Number.isNaN(date.getTime())) throw new Error("Invalid commit date");
+			updatedDate.textContent = date.toLocaleString(undefined, { year: "numeric", month: "long", day: "numeric", hour: "numeric", minute: "2-digit" });
+		} catch (error) {
+			console.error("Error fetching last updated date:", error);
+			updatedDate.textContent = "Unable to retrieve update date.";
+		}
+	}
+	fetchLastUpdated();
+})();

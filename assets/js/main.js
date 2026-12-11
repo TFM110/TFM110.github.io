@@ -1,138 +1,103 @@
 (function () {
-  "use strict";
+	"use strict";
 
-  const select = (selector, all = false) => {
-    selector = selector.trim();
-    return all ? [...document.querySelectorAll(selector)] : document.querySelector(selector);
-  };
+	const navbarLinks = [...document.querySelectorAll("#navbar .scrollto")];
+	const backToTop = document.querySelector(".back-to-top");
+	const toggle = document.querySelector(".mobile-nav-toggle");
+	const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+	const desktop = window.matchMedia("(min-width: 992px)");
 
-  const on = (type, selector, listener, all = false) => {
-    const elements = select(selector, all);
-    if (!elements) return;
+	const getSection = hash => {
+		if (!hash || hash === "#") return null;
+		try {
+			return document.getElementById(decodeURIComponent(hash.slice(1)));
+		} catch {
+			return null;
+		}
+	};
 
-    if (all) {
-      elements.forEach(element => element.addEventListener(type, listener));
-    } else {
-      elements.addEventListener(type, listener);
-    }
-  };
+	const updateScroll = () => {
+		const position = window.scrollY + 200;
+		navbarLinks.forEach(link => {
+			const section = getSection(link.hash);
+			const top = section ? section.getBoundingClientRect().top + window.scrollY : 0;
+			const active = !!section && position >= top && position < top + section.offsetHeight;
+			link.classList.toggle("active", active);
+			if (active) link.setAttribute("aria-current", "location");
+			else link.removeAttribute("aria-current");
+		});
+		if (backToTop) backToTop.classList.toggle("active", window.scrollY > 100);
+	};
 
-  const navbarLinks = select("#navbar .scrollto", true);
+	const scrollToSection = section => {
+		section.scrollIntoView({ behavior: reducedMotion.matches ? "instant" : "smooth", block: "start" });
+	};
 
-  const navbarLinksActive = () => {
-  const position = window.scrollY + 200;
+	const setMobileNav = open => {
+		document.body.classList.toggle("mobile-nav-active", open);
+		if (!toggle) return;
+		toggle.setAttribute("aria-expanded", String(open));
+		const icon = toggle.querySelector("i");
+		if (icon) {
+			icon.classList.toggle("bi-list", !open);
+			icon.classList.toggle("bi-x", open);
+		}
+	};
 
-    navbarLinks.forEach(navbarLink => {
-      if (!navbarLink.hash) return;
+	window.addEventListener("scroll", updateScroll, { passive: true });
+	window.addEventListener("resize", updateScroll);
+	if (toggle) toggle.addEventListener("click", () => setMobileNav(!document.body.classList.contains("mobile-nav-active")));
+	desktop.addEventListener("change", event => { if (event.matches) setMobileNav(false); });
+	document.addEventListener("keydown", event => {
+		if (event.key === "Escape" && document.body.classList.contains("mobile-nav-active")) {
+			setMobileNav(false);
+			if (toggle) toggle.focus();
+		}
+	});
 
-      const section = select(navbarLink.hash);
-      if (!section) return;
+	document.addEventListener("click", event => {
+		const link = event.target.closest('a[href^="#"]');
+		if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+		if (link === backToTop) {
+			event.preventDefault();
+			window.scrollTo({ top: 0, behavior: reducedMotion.matches ? "instant" : "smooth" });
+			return;
+		}
+		const section = getSection(link.hash);
+		if (!section) return;
+		event.preventDefault();
+		setMobileNav(false);
+		scrollToSection(section);
+	});
 
-      if (
-        position >= section.offsetTop &&
-        position <= section.offsetTop + section.offsetHeight
-      ) {
-        navbarLink.classList.add("active");
-      } else {
-        navbarLink.classList.remove("active");
-      }
-    });
-  };
-
-  const scrollToSection = selector => {
-    const section = select(selector);
-    if (!section) return;
-
-    window.scrollTo({
-      top: section.offsetTop,
-      behavior: "smooth"
-    });
-  };
-
-  const closeMobileNav = () => {
-    document.body.classList.remove("mobile-nav-active");
-
-    const toggle = select(".mobile-nav-toggle");
-    const icon = toggle ? toggle.querySelector("i") : null;
-
-    if (toggle) toggle.setAttribute("aria-expanded", "false");
-
-    if (icon) {
-      icon.classList.remove("bi-x");
-      icon.classList.add("bi-list");
-    }
-  };
-
-  window.addEventListener("load", navbarLinksActive);
-  document.addEventListener("scroll", navbarLinksActive);
-
-  const backToTop = select(".back-to-top");
-
-  if (backToTop) {
-    const toggleBackToTop = () => {
-      backToTop.classList.toggle("active", window.scrollY > 100);
-    };
-
-    window.addEventListener("load", toggleBackToTop);
-    document.addEventListener("scroll", toggleBackToTop);
-  }
-
-  on("click", ".mobile-nav-toggle", function () {
-    const isActive = document.body.classList.toggle("mobile-nav-active");
-    const icon = this.querySelector("i");
-
-    this.setAttribute("aria-expanded", String(isActive));
-
-    if (icon) {
-      icon.classList.toggle("bi-list", !isActive);
-      icon.classList.toggle("bi-x", isActive);
-    }
-  });
-
-  on("click", ".scrollto", function (event) {
-    if (!select(this.hash)) return;
-
-    event.preventDefault();
-
-    if (document.body.classList.contains("mobile-nav-active")) {
-      closeMobileNav();
-    }
-
-    scrollToSection(this.hash);
-  }, true);
-
-  window.addEventListener("load", () => {
-    if (window.location.hash && select(window.location.hash)) {
-      scrollToSection(window.location.hash);
-    }
-
-    const preloader = select("#preloader");
-    if (preloader) preloader.remove();
-
-    const typed = select(".typed");
-
-    if (typed && typeof Typed !== "undefined") {
-      const typedItems = typed.getAttribute("data-typed-items");
-
-      if (typedItems) {
-        new Typed(".typed", {
-          strings: typedItems.split(","),
-          loop: true,
-          typeSpeed: 75,
-          backSpeed: 40,
-          backDelay: 1500,
-          startDelay: 500
-        });
-      }
-    }
-
-    if (typeof AOS !== "undefined") {
-      AOS.init({
-        duration: 1000,
-        easing: "ease-in-out",
-        once: true,
-        mirror: false
-      });
-    }
-  });
+	window.addEventListener("load", () => {
+		const preloader = document.getElementById("preloader");
+		if (preloader) preloader.remove();
+		const typed = document.querySelector(".typed");
+		if (typed) {
+			const items = (typed.getAttribute("data-typed-items") || "").split(",").map(item => item.trim()).filter(Boolean);
+			if (items.length) {
+				if (reducedMotion.matches || typeof Typed === "undefined") typed.textContent = items[items.length - 1];
+				else new Typed(".typed", {
+					strings: items,
+					loop: true,
+					typeSpeed: 75,
+					backSpeed: 40,
+					backDelay: 1500,
+					startDelay: 500
+				});
+			}
+		}
+		if (typeof AOS !== "undefined") AOS.init({
+			duration: 1000,
+			easing: "ease-in-out",
+			once: true,
+			mirror: false,
+			disable: reducedMotion.matches
+		});
+		else document.querySelectorAll("[data-aos]").forEach(element => element.removeAttribute("data-aos"));
+		const section = getSection(window.location.hash);
+		if (section) scrollToSection(section);
+		updateScroll();
+	});
 })();
