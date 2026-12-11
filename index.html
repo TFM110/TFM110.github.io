@@ -23,11 +23,11 @@
 	<link href="assets/img/favicon.ico" rel="icon">
 
 	<!-- Google Fonts -->
-	<link rel="preconnect" href="https://fonts.googleapis.com">
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Poppins:wght@400;500;600;700&family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-	<!-- Vendor CSS Files -->
+	<link href="https://fonts.googleapis.com" rel="preconnect">
+	<link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&family=Poppins:wght@400;500;600;700&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+	
+  <!-- Vendor CSS Files -->
 	<link href="https://cdn.jsdelivr.net/npm/aos/dist/aos.min.css" rel="stylesheet">
 	<link href="https://cdn.jsdelivr.net/npm/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet">
 	<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
@@ -89,28 +89,29 @@
 </head>
 
 <body>
-  <!-- ======= Mobile nav toggle button ======= -->
-  <button type="button" class="mobile-nav-toggle d-lg-none" aria-label="Toggle navigation" aria-controls="navbar" aria-expanded="false">
-    <i class="bi bi-list"></i>
-  </button>
-  <!-- ======= Header ======= -->
-  <header id="header" class="d-flex flex-column justify-content-center">
+	<!-- ======= Mobile Navigation Toggle ======= -->
+	<button type="button" class="mobile-nav-toggle d-xl-none" aria-label="Toggle navigation" aria-controls="navbar" aria-expanded="false">
+		<i class="bi bi-list"></i>
+	</button>
 
-    <nav id="navbar" class="navbar nav-menu">
-      <ul>
-        <li><a href="#home" class="nav-link scrollto active"><i class="bi bi-house"></i> <span>Home</span></a></li>
-        <li><a href="#about" class="nav-link scrollto"><i class="bi bi-person"></i> <span>About Me</span></a></li>
-        <li><a href="#resume" class="nav-link scrollto"><i class="bi bi-file-earmark-text"></i> <span>Resume</span></a></li>
-        <li><a href="#skills" class="nav-link scrollto"><i class="bi bi-tools"></i> <span>Skills</span></a></li>
-        <li><a href="#work" class="nav-link scrollto"><i class="bi bi-briefcase"></i> <span>Work Experiences</span></a></li>
-        <li><a href="#project" class="nav-link scrollto"><i class="bi bi-cpu"></i> <span>Projects</span></a></li>
-        <li><a href="#extracurricular" class="nav-link scrollto"><i class="bi bi-robot"></i> <span>Extracurricular Experiences</span></a></li>
-        <li><a href="#contact" class="nav-link scrollto"><i class="bi bi-envelope"></i> <span>Contact</span></a></li>
-      </ul>
-    </nav>
-    <!-- Nav Menu -->
+	<!-- ======= Header ======= -->
+	<header id="header" class="d-flex flex-column justify-content-center">
 
-  </header>
+		<nav id="navbar" class="navbar nav-menu" aria-label="Main navigation">
+			<ul>
+				<li><a href="#home" class="nav-link scrollto active" aria-label="Home"><i class="bi bi-house"></i><span>Home</span></a></li>
+				<li><a href="#about" class="nav-link scrollto" aria-label="About Me"><i class="bi bi-person"></i><span>About Me</span></a></li>
+				<li><a href="#resume" class="nav-link scrollto" aria-label="Resume"><i class="bi bi-file-earmark-text"></i><span>Resume</span></a></li>
+				<li><a href="#skills" class="nav-link scrollto" aria-label="Skills"><i class="bi bi-tools"></i><span>Skills</span></a></li>
+				<li><a href="#work" class="nav-link scrollto" aria-label="Work Experiences"><i class="bi bi-briefcase"></i><span>Work Experiences</span></a></li>
+				<li><a href="#project" class="nav-link scrollto" aria-label="Projects"><i class="bi bi-cpu"></i><span>Projects</span></a></li>
+				<li><a href="#extracurricular" class="nav-link scrollto" aria-label="Extracurricular Experiences"><i class="bi bi-robot"></i><span>Extracurricular Experiences</span></a></li>
+				<li><a href="#contact" class="nav-link scrollto" aria-label="Contact"><i class="bi bi-envelope"></i><span>Contact</span></a></li>
+			</ul>
+		</nav>
+    <!-- End Nav Menu -->
+
+	</header>
   <!-- End Header -->
 
   <!-- ======= Home Section ======= -->
@@ -147,7 +148,7 @@
 
 		    <div class="row">
 			    <div class="col-lg-4">
-				    <img src="assets/img/Tauseef Afraz Headshot Left.jpg" class="img-fluid" alt="Headshot of Tauseef Afraz">
+				    <img src="assets/img/Tauseef Afraz Headshot Left.jpg" class="img-fluid" alt="Headshot of Tauseef Afraz" width="1954" height="1990">
 			    </div>
 
 			    <div class="col-lg-8 pt-4 pt-lg-0 content">
@@ -278,7 +279,7 @@
     <!-- End Resume Section -->
 
     <!-- ======= Skills Section ======= -->
-    <section id="skills" class="skills section-bg">
+    <section id="skills" class="skills">
       <div class="container" data-aos="fade-up">
 
         <div class="section-title">
@@ -372,13 +373,13 @@
             <p class="description text-center">Below is a playlist of videos I have appeared in or contributed to through FUN Robotics Network.</p>
 
             <div class="videoWrapper">
-              <iframe width="560" height="315" src="https://www.youtube.com/embed/videoseries?list=PLaWeCZQBmkBK-PJuxXgStY70El-JedOKt" title="FUN Robotics Network video playlist" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+              <iframe width="560" height="315" src="https://www.youtube.com/embed/videoseries?list=PLaWeCZQBmkBK-PJuxXgStY70El-JedOKt" title="FUN Robotics Network video playlist" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
             </div>
 
             <div class="row">
-              <div class="col"><img src="assets/img/FUN/Waco Crew.jpg" alt="FUN Robotics Network Waco crew" class="w-100" loading="lazy"></div>
-              <div class="col"><img src="assets/img/FUN/Most of FUN Crew 2023.jpg" alt="FUN Robotics Network crew at the 2023 FIRST Championship" class="w-100" loading="lazy"></div>
-              <div class="col"><img src="assets/img/FUN/Most of FUN Crew 2024.jpg" alt="FUN Robotics Network crew at the 2024 FIRST Championship" class="w-100" loading="lazy"></div>
+              <div class="col"><img src="assets/img/FUN/Waco Crew.jpg" alt="FUN Robotics Network Waco crew" class="w-100" width="3648" height="2736" loading="lazy"></div>
+              <div class="col"><img src="assets/img/FUN/Most of FUN Crew 2023.jpg" alt="FUN Robotics Network crew at the 2023 FIRST Championship" class="w-100" width="4032" height="2268" loading="lazy"></div>
+              <div class="col"><img src="assets/img/FUN/Most of FUN Crew 2024.jpg" alt="FUN Robotics Network crew at the 2024 FIRST Championship" class="w-100" width="3286" height="1922" loading="lazy"></div>
             </div>
           </div>
         </div>
@@ -404,21 +405,21 @@
 
             <h5 class="title text-center"><a href="https://github.com/frc5431/ButtonBoard2023" target="_blank" rel="noopener noreferrer">Custom HID Button Board for FRC 5431</a></h5>
             <div class="row">
-              <div class="col"><img src="assets/img/PCBs/5431ButtonBoard/5431ButtonBoardSCHM.png" alt="Button Board schematic" class="w-100" loading="lazy"></div>
-              <div class="col"><img src="assets/img/PCBs/5431ButtonBoard/5431ButtonBoardPCB.png" alt="Button Board PCB layout" class="w-100" loading="lazy"></div>
-              <div class="col"><img src="assets/img/PCBs/5431ButtonBoard/5431ButtonBoardPCB3D.png" alt="Button Board PCB 3D model" class="w-100" loading="lazy"></div>
+              <div class="col"><img src="assets/img/PCBs/5431ButtonBoard/5431ButtonBoardSCHM.png" alt="Button Board schematic" class="w-100" width="2339" height="1654" loading="lazy"></div>
+              <div class="col"><img src="assets/img/PCBs/5431ButtonBoard/5431ButtonBoardPCB.png" alt="Button Board PCB layout" class="w-100" width="2339" height="1654" loading="lazy"></div>
+              <div class="col"><img src="assets/img/PCBs/5431ButtonBoard/5431ButtonBoardPCB3D.png" alt="Button Board PCB 3D model" class="w-100" width="1804" height="888" loading="lazy"></div>
             </div>
 
             <h5 class="title text-center"><a href="https://github.com/TFM110/picocolorsensor" target="_blank" rel="noopener noreferrer">Pico to roboRIO I2C Bridge PCB</a></h5>
             <div class="row">
-              <div class="col"><img src="assets/img/PCBs/I2C Pico/V2.png" alt="Pico to roboRIO I2C Bridge PCB version 2" class="w-100" loading="lazy"></div>
-              <div class="col"><img src="assets/img/PCBs/I2C Pico/V2.1.png" alt="Pico to roboRIO I2C Bridge PCB version 2.1" class="w-100" loading="lazy"></div>
-              <div class="col"><img src="assets/img/PCBs/I2C Pico/V2.5.png" alt="Pico to roboRIO I2C Bridge PCB version 2.5" class="w-100" loading="lazy"></div>
+              <div class="col"><img src="assets/img/PCBs/I2C Pico/V2.png" alt="Pico to roboRIO I2C Bridge PCB version 2" class="w-100" width="586" height="750" loading="lazy"></div>
+              <div class="col"><img src="assets/img/PCBs/I2C Pico/V2.1.png" alt="Pico to roboRIO I2C Bridge PCB version 2.1" class="w-100" width="589" height="748" loading="lazy"></div>
+              <div class="col"><img src="assets/img/PCBs/I2C Pico/V2.5.png" alt="Pico to roboRIO I2C Bridge PCB version 2.5" class="w-100" width="543" height="750" loading="lazy"></div>
             </div>
 
             <h5 class="title text-center"><a href="https://github.com/TFM110/Pixy2-to-RIO-Adapter" target="_blank" rel="noopener noreferrer">Pixy2 to roboRIO Adapter</a></h5>
             <div class="row">
-              <div class="col text-center"><img src="assets/img/PCBs/Pixy2 to RIO/Pixy2 to RIO.png" alt="Pixy2 to roboRIO Adapter" style="width:25%" loading="lazy"></div>
+              <div class="col text-center"><img src="assets/img/PCBs/Pixy2 to RIO/Pixy2 to RIO.png" alt="Pixy2 to roboRIO Adapter" style="width:25%" width="540" height="577" loading="lazy"></div>
             </div>
           </div>
         </div>
@@ -432,7 +433,7 @@
             <p class="description text-center">During my senior year at Plano ISD Academy High School, I completed a year-long Capstone project focused on commercial space travel and the colonization of planets and moons.</p>
 
             <div class="videoWrapper">
-              <iframe width="560" height="315" src="https://www.youtube.com/embed/nBTOPyq9f1Q" title="Commercial Space Travel and Colonization Capstone presentation" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+              <iframe width="560" height="315" src="https://www.youtube.com/embed/nBTOPyq9f1Q" title="Commercial Space Travel and Colonization Capstone presentation" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
             </div>
           </div>
         </div>
@@ -466,25 +467,25 @@
             </ul>
 
             <div class="row">
-              <div class="col text-center"><img src="assets/img/FIRST/Certs/Tauseef Afraz - Mentoring and Coaching with FIRST - Completion Certificate.png" alt="Mentoring and Coaching with FIRST completion certificate" class="w-100" loading="lazy"></div>
-              <div class="col text-center"><img src="assets/img/FIRST/Certs/Tauseef Afraz - Remote Mentoring with FIRST - Completion Certificate.png" alt="Remote Mentoring with FIRST completion certificate" class="w-100" loading="lazy"></div>
+              <div class="col text-center"><img src="assets/img/FIRST/Certs/Tauseef Afraz - Mentoring and Coaching with FIRST - Completion Certificate.png" alt="Mentoring and Coaching with FIRST completion certificate" class="w-100" width="2200" height="1700" loading="lazy"></div>
+              <div class="col text-center"><img src="assets/img/FIRST/Certs/Tauseef Afraz - Remote Mentoring with FIRST - Completion Certificate.png" alt="Remote Mentoring with FIRST completion certificate" class="w-100" width="2200" height="1700" loading="lazy"></div>
             </div>
 
             <div class="videoWrapper">
-              <iframe width="560" height="315" src="https://www.youtube.com/embed/Y1NladsxYOI" title="FRC 5431 Titan Robotics video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+              <iframe width="560" height="315" src="https://www.youtube.com/embed/Y1NladsxYOI" title="FRC 5431 Titan Robotics video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
             </div>
 
             <div class="row">
-              <div class="col"><img src="assets/img/5431/2020 Driveteam.jpg" alt="2020 Titan Robotics drive team" class="w-100" loading="lazy"></div>
-              <div class="col"><img src="assets/img/5431/2021 Texas Cup Team.png" alt="2021 Titan Robotics Texas Cup team" class="w-100" loading="lazy"></div>
-              <div class="col"><img src="assets/img/5431/Tauseef Wiring.jpg" alt="Tauseef working on a robotics test bench" class="w-100" loading="lazy"></div>
+              <div class="col"><img src="assets/img/5431/2020 Driveteam.jpg" alt="2020 Titan Robotics drive team" class="w-100" width="4032" height="3024" loading="lazy"></div>
+              <div class="col"><img src="assets/img/5431/2021 Texas Cup Team.png" alt="2021 Titan Robotics Texas Cup team" class="w-100" width="600" height="600" loading="lazy"></div>
+              <div class="col"><img src="assets/img/5431/Tauseef Wiring.jpg" alt="Tauseef working on a robotics test bench" class="w-100" width="3456" height="3456" loading="lazy"></div>
             </div>
 
             <h5 class="title text-center mt-4"><em>FIRST</em><sup>®</sup> Robotics Volunteering</h5>
             <p class="description text-center">Since March 2022, I have volunteered at FIRST Robotics events in a variety of technical, competition, and event operations roles, supporting students, teams, and the broader FIRST community.</p>
 
             <div class="row">
-              <div class="col text-center"><img src="assets/img/FIRST/Certs/Tauseef Afraz - Volunteering with FIRST - Completion Certificate.png" alt="Volunteering with FIRST completion certificate" style="width:33%" loading="lazy"></div>
+              <div class="col text-center"><img src="assets/img/FIRST/Certs/Tauseef Afraz - Volunteering with FIRST - Completion Certificate.png" alt="Volunteering with FIRST completion certificate" style="width:33%" width="2200" height="1700" loading="lazy"></div>
             </div>
 
             <ul>
@@ -512,8 +513,8 @@
             </ul>
 
             <div class="row">
-              <div class="col text-center"><img src="assets/img/NASA/L'SPACE Fall 2024 NPWEE Certificate.png" alt="NASA L'SPACE NPWEE certificate" style="width:75%" loading="lazy"></div>
-              <div class="col text-center"><img src="assets/img/NASA/L'SPACE Summer 2024 MCA Certificate.png" alt="NASA L'SPACE Mission Concept Academy certificate" style="width:75%" loading="lazy"></div>
+              <div class="col text-center"><img src="assets/img/NASA/L'SPACE Fall 2024 NPWEE Certificate.png" alt="NASA L'SPACE NPWEE certificate" style="width:75%" width="2200" height="1700" loading="lazy"></div>
+              <div class="col text-center"><img src="assets/img/NASA/L'SPACE Summer 2024 MCA Certificate.png" alt="NASA L'SPACE Mission Concept Academy certificate" style="width:75%" width="2200" height="1700" loading="lazy"></div>
             </div>
           </div>
         </div>
@@ -533,7 +534,7 @@
             </ul>
 
             <div class="row">
-              <div class="col text-center"><img src="assets/img/NASA/FY24 Mission 2 Career Simulation Certificate.png" alt="NASA NCAS Mission 2 Career Simulation certificate" style="width:75%" loading="lazy"></div>
+              <div class="col text-center"><img src="assets/img/NASA/FY24 Mission 2 Career Simulation Certificate.png" alt="NASA NCAS Mission 2 Career Simulation certificate" style="width:75%" width="2200" height="1700" loading="lazy"></div>
             </div>
           </div>
         </div>
@@ -552,8 +553,8 @@
             </ul>
 
             <div class="row">
-              <div class="col text-center"><img src="assets/img/ERFSEDS/Working on Avionics.jpg" alt="Working on model rocket avionics" style="width:75%" loading="lazy"></div>
-              <div class="col text-center"><img src="assets/img/ERFSEDS/5-Pound Ballast.jpg" alt="Five-pound model rocket nose cone ballast" style="width:75%" loading="lazy"></div>
+              <div class="col text-center"><img src="assets/img/ERFSEDS/Working on Avionics.jpg" alt="Working on model rocket avionics" style="width:75%" width="1080" height="815" loading="lazy"></div>
+              <div class="col text-center"><img src="assets/img/ERFSEDS/5-Pound Ballast.jpg" alt="Five-pound model rocket nose cone ballast" style="width:75%" width="1080" height="1080" loading="lazy"></div>
             </div>
           </div>
         </div>
