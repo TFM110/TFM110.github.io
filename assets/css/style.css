@@ -180,7 +180,7 @@ h1, h2, h3, h4, h5, h6 {
 	display: flex;
 	align-items: center;
 	color: #45505b;
-	font-family: "Poppins", sans-serif;
+	font-family: var(--accent-font);
 	font-size: 15px;
 	padding: 10px 18px;
 	margin-bottom: 8px;
@@ -310,7 +310,7 @@ h1, h2, h3, h4, h5, h6 {
 
 #home h1 {
 	margin: 0;
-	font-family: "Raleway", sans-serif;
+	font-family: var(--heading-font);
 	font-size: 64px;
 	font-weight: 700;
 	line-height: 1.2;
@@ -319,7 +319,7 @@ h1, h2, h3, h4, h5, h6 {
 
 #home p {
 	margin: 5px 0 0 0;
-	font-family: "Roboto", sans-serif;
+	font-family: var(--body-font);
 	font-size: 26px;
 	line-height: 1.5;
 	color: var(--heading-color);
@@ -689,9 +689,6 @@ section {
 }
 
 @media (max-width: 767.98px) {
-	.work h3 {
-		font-size: 24px;
-	}
 
 	.work h4 {
 		font-size: 18px;
@@ -953,6 +950,11 @@ section {
 	font-size: 14px;
 	margin-bottom: 5px;
 	font-variant-numeric: tabular-nums;
+}
+
+#footer #last-updated h5 {
+	font-size: inherit;
+	margin-bottom: 0;
 }
 
 #footer .copyright {
